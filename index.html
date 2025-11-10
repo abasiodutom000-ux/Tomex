@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letter to My Parent: My 4-Month Frontend Journey</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      /* === RESET & BASE === */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: #333;
+        line-height: 1.7;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* === TYPOGRAPHY === */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        margin: 0 0 0.5rem;
+      }
+
+      p {
+        margin: 0.8rem 0;
+      }
+
+      /* === LAYOUT CONTAINER === */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      /* === HEADER === */
+      header {
+        position: relative;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        padding: clamp(2rem, 5vw, 3rem) 1rem;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      header::before,
+      header::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      header::before {
+        width: 70px;
+        height: 70px;
+        top: 15px;
+        left: 15px;
+        animation-delay: 0s;
+      }
+
+      header::after {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 25px;
+        animation-direction: reverse;
+        animation-duration: 5s;
+        animation-delay: 1s;
+      }
+
+      .title {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2rem, 8vw, 3.2rem);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 3px solid #fff;
+        width: 0;
+        animation: typing 3.5s steps(30) 0.5s forwards,
+          blink 0.75s step-end infinite;
+      }
+
+      .subtitle {
+        font-size: clamp(1rem, 3vw, 1.1rem);
+        opacity: 0;
+        animation: fadeIn 1s ease-out 3.8s forwards;
+      }
+
+      /* === MAIN CARD === */
+      main {
+        padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+      }
+
+      article {
+        background: white;
+        border-radius: 20px;
+        padding: clamp(1.5rem, 5vw, 3rem);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e6ff;
+        position: relative;
+        overflow: hidden;
+      }
+
+      article::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 0 20px 0 100px;
+        opacity: 0.08;
+        transform: scale(0);
+        animation: scaleIn 1.5s ease-out 0.5s forwards;
+      }
+
+      /* === ADDRESS & DATE === */
+      .address {
+        text-align: right;
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out 0.8s forwards;
+      }
+
+      /* === SECTION TITLES === */
+      .section-title {
+        color: #667eea;
+        font-size: 1.4rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .section-title span {
+        width: 35px;
+        height: 35px;
+        background: #667eea;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+        animation: pulse 2s infinite;
+      }
+
+      /* === GOALS LIST === */
+      .goals {
+        background: linear-gradient(120deg, #fdfbfb 0%, #e8f0fe 100%);
+        padding: 1.5rem;
+        border-radius: 15px;
+        border-left: 5px solid #667eea;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+        margin: 2rem 0;
+      }
+
+      .goals ul {
+        list-style: none;
+      }
+
+      .goals li {
+        padding: 0.8rem 0;
+        border-bottom: 1px dashed #ddd;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.98rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: slideInLeft 0.6s ease-out forwards;
+      }
+
+      .goals li:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+
+      .goals li:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .goals li:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .goals li:last-child {
+        border: none;
+      }
+
+      .goals li::before {
+        content: "▹";
+        color: #667eea;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      /* === MONTHLY ROADMAP GRID === */
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.2rem;
+        margin: 2rem 0;
+      }
+
+      .month-card {
+        background: white;
+        border: 2px solid;
+        border-radius: 12px;
+        padding: 1.2rem;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .month-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+      }
+
+      .month-card h4 {
+        margin-bottom: 0.6rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .month-card ul {
+        padding-left: 1.2rem;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      .month-card ul li {
+        margin: 0.35rem 0;
+        position: relative;
+        opacity: 0;
+        animation: fadeInUp 0.5s ease-out forwards;
+      }
+
+      /* Color variants */
+      .m1 {
+        border-color: #ffeaa7;
+      }
+
+      .m1 h4 {
+        color: #e17055;
+      }
+
+      .m2 {
+        border-color: #a29bfe;
+      }
+
+      .m2 h4 {
+        color: #6c5ce7;
+      }
+
+      .m3 {
+        border-color: #55efc4;
+      }
+
+      .m3 h4 {
+        color: #00b894;
+      }
+
+      .m4 {
+        border-color: #fd79a8;
+      }
+
+      .m4 h4 {
+        color: #e84393;
+      }
+
+      /* === COMMITMENT BOX === */
+      .commitment {
+        background: #f8f9fa;
+        padding: 1.8rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px dashed #dee2e6;
+        margin: 2rem 0;
+        opacity: 0;
+        transform: scale(0.95);
+        animation: zoomIn 0.8s ease-out 0.5s forwards;
+      }
+
+      .commitment h3 {
+        color: #2d3436;
+        font-size: 1.35rem;
+        margin-bottom: 0.8rem;
+      }
+
+      /* === CLOSING === */
+      .closing p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .closing p:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+
+      .closing p:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+
+      .signature {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.6rem, 5vw, 1.8rem);
+        color: #667eea;
+        margin-top: 1rem;
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideInUp 1s ease-out 1.2s forwards;
+      }
+
+      /* === FOOTER === */
+      footer {
+        background: #2d3436;
+        color: #dfe6e9;
+        text-align: center;
+        padding: 2rem 1rem;
+        font-size: 0.85rem;
+        margin-top: 3rem;
+        opacity: 0;
+        animation: fadeIn 1s ease-out 1.5s forwards;
+      }
+
+      footer span {
+        color: #fd79a8;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      /* === ANIMATIONS === */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          border-color: transparent;
+        }
+
+        50% {
+          border-color: #fff;
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        to {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes zoomIn {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        14% {
+          transform: scale(1.3);
+        }
+
+        28% {
+          transform: scale(1);
+        }
+
+        42% {
+          transform: scale(1.3);
+        }
+
+        70% {
+          transform: scale(1);
+        }
+      }
+
+      /* === AOS OVERRIDE (Optional Fine-tuning) === */
+      [data-aos] {
+        transition-duration: 0.8s;
+      }
+
+      /* === MEDIA QUERIES === */
+      @media (max-width: 480px) {
+        .section-title {
+          font-size: 1.2rem;
+        }
+
+        .section-title span {
+          width: 30px;
+          height: 30px;
+          font-size: 1rem;
+        }
+
+        .goals li {
+          font-size: 0.9rem;
+        }
+
+        .month-card {
+          padding: 1rem;
+        }
+
+        .month-card h4 {
+          font-size: 1.1rem;
+        }
+
+        .title {
+          animation: typing 3s steps(25) 0.5s forwards,
+            blink 0.75s step-end infinite;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <h1 class="title">My Journey Ahead</h1>
+        <p class="subtitle">
+          A Letter from your son "ABASIODU TOM" to You About My Next Four Months
+        </p>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <article>
+        <!-- Address & Date -->
+        <div class="address">
+          <p>
+            <strong>Esit Eket LGA,<br />Akwa Ibom State<br />Nigeria.</strong>
+          </p>
+          <p>November 7th, 2025</p>
+        </div>
+
+        <!-- Greeting -->
+        <section data-aos="fade-up">
+          <h2 class="section-title"><span>✎</span> Dear Mom/Dad,</h2>
+          <p>
+            I hope this letter finds you in great health and high spirits. I
+            wanted to share something close to my heart –
+            <strong style="color: #667eea"
+              >my plan to become a Frontend Developer in the next four
+              months</strong
+            >. This isn't just a hobby; it's a focused, structured journey
+            toward a career that excites me every day.
+          </p>
+        </section>
+
+        <!-- Goals -->
+        <section class="goals" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="section-title">
+            <span>1</span> My Goals for the Next 4 Months
+          </h3>
+          <ul>
+            <li>
+              <strong>Build 3 complete, responsive websites</strong> from
+              scratch (portfolio, business landing page, and interactive
+              dashboard)
+            </li>
+            <li>
+              <strong>Master HTML, CSS, and JavaScript</strong> to professional
+              level
+            </li>
+            <li>
+              <strong>Learn React.js</strong> and build at least one dynamic
+              single-page application
+            </li>
+          </ul>
+        </section>
+
+        <!-- Roadmap -->
+        <section data-aos="fade-up" data-aos-delay="200">
+          <h3 class="section-title" style="color: #764ba2">
+            <span>2</span> My 4-Month Roadmap
+          </h3>
+          <div class="roadmap">
+            <div class="month-card m1" data-aos="zoom-in" data-aos-delay="100">
+              <h4>Month 1: Foundation (Nov)</h4>
+              <ul>
+                <li>Master HTML5 semantic structure</li>
+                <li>CSS Flexbox & Grid mastery</li>
+                <li>Responsive design with media queries</li>
+                <li>Build 2 static websites</li>
+                <li>Daily 2-hour coding practice</li>
+              </ul>
+            </div>
+            <div class="month-card m2" data-aos="zoom-in" data-aos-delay="200">
+              <h4>Month 2: JavaScript Deep Dive (Dec)</h4>
+              <ul>
+                <li>ES6+ syntax & modern JS</li>
+                <li>DOM manipulation & events</li>
+                <li>Async/await, Fetch API</li>
+                <li>Build interactive calculator & todo app</li>
+                <li>Contribute to open source</li>
+              </ul>
+            </div>
+            <div class="month-card m3" data-aos="zoom-in" data-aos-delay="300">
+              <h4>Month 3: React.js Mastery (Jan)</h4>
+              <ul>
+                <li>Components, props, state</li>
+                <li>React Router & Hooks</li>
+                <li>Build weather app with API</li>
+                <li>Learn Tailwind CSS</li>
+                <li>Deploy projects on Netlify</li>
+              </ul>
+            </div>
+            <div class="month-card m4" data-aos="zoom-in" data-aos-delay="400">
+              <h4>Month 4: Portfolio & Job Prep (Feb)</h4>
+              <ul>
+                <li>Build personal portfolio site</li>
+                <li>Create GitHub profile with 10+ projects</li>
+                <li>Apply to junior frontend roles</li>
+                <li>Practice technical interviews</li>
+                <li>Freelance on small gigs</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Commitment -->
+        <section class="commitment" data-aos="flip-up" data-aos-delay="300">
+          <h3>My Daily Commitment</h3>
+          <p>
+            <strong>3–4 hours daily</strong>: 1 hr learning, 2 hrs building, 30
+            mins reviewing
+          </p>
+          <p style="color: #74b9ff">
+            Resources: KodeHoaz, guide me through my entire life as a frontend
+            developer, YouTube (KodeCamp)
+          </p>
+        </section>
+
+        <!-- Closing -->
+        <section class="closing" data-aos="fade-up" data-aos-delay="400">
+          <p>
+            This path requires discipline, but I'm more committed than ever. By
+            February 2026, I aim to have a
+            <strong style="color: #667eea">professional portfolio</strong> and
+            be ready for junior developer roles. Your support means the world to
+            me.
+          </p>
+          <p style="color: #2d3436; font-weight: 500">
+            I’ll keep you updated every two weeks with progress reports and live
+            project links. Thank you for believing in me.
+          </p>
+          <p style="margin-top: 2rem">
+            With love and determination,<br />
+            <span class="signature">ABASIODU SUNDAY TOM</span><br />
+            <strong style="font-size: 1.1rem">I LOVE YOU ALL.</strong>
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Made with <span>♥</span> and determination in Lagos, Nigeria</p>
+      <p style="opacity: 0.7; font-size: 0.75rem; margin-top: 0.4rem">
+        © 2025 Abasiodu Tom, frontend journey
+      </p>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+        duration: 800,
+        easing: "ease-out-quart",
+      });
+
+      // Trigger month card list animations after card appears
+      document.querySelectorAll(".month-card").forEach((card, index) => {
+        card.addEventListener("aos:in", () => {
+          card.querySelectorAll("li").forEach((li, i) => {
+            li.style.animationDelay = `${(i + 1) * 100}ms`;
+            li.style.animation = "fadeInUp 0.5s ease-out forwards";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
